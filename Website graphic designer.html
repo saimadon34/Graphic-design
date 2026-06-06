@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Saim | Professional Graphic Designer</title>
+    <style>
+        /* Modern Design System & Color Scheme */
+        :root {
+            --bg-main: #060608;
+            --bg-surface: #0d0d12;
+            --bg-surface-hover: #13131a;
+            --border-color: #1f1f26;
+            --primary: #00ffcc;
+            --primary-glow: rgba(0, 255, 204, 0.15);
+            --secondary: #0077ff;
+            --text-main: #ffffff;
+            --text-muted: #8a8a93;
+            --text-dark: #4a4a52;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar for Premium Look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-main);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+
+        /* Header & Navigation Layout */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 8%;
+            background: rgba(6, 6, 8, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            color: var(--primary);
+            text-decoration: none;
+            position: relative;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin-left: 2.5rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -6px;
+            left: 0;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Mobile Menu Interaction */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 6px;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 2px;
+            background-color: var(--text-main);
+            transition: var(--transition);
+        }
+
+        /* Hero Showcase Elements */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 0 8%;
+            background: radial-gradient(circle at 80% 35%, #0d1527 0%, var(--bg-main) 70%);
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(45deg, var(--primary), #00bcff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 650px;
+            margin-bottom: 3rem;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background-color: var(--primary);
+            color: var(--bg-main);
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-decoration: none;
+            border-radius: 4px;
+            letter-spacing: 0.5px;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(0, 255, 204, 0.1);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px var(--primary-glow);
+            background-color: #00e6b8;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            box-shadow: none;
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.02);
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: none;
+        }
+
+        /* Content Sections Setup */
+        section {
+            padding: 9rem 8%;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            font-size: 2.6rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 5rem;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 3px;
+            background-color: var(--primary);
+            margin: 15px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        /* About & Philosophy Component Layout */
+        .about-container {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 2.2rem;
+            line-height: 1.3;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3.5rem;
+        }
+
+        .stat-item h4 {
+            font-size: 2.8rem;
+            color: var(--text-main);
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .stat-item h4 span {
+            color: var(--primary);
+        }
+
+        .stat-item p {
+            font-size: 0.8rem;
+            color: var(--text-dark);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-top: 0.5rem;
+            font-weight: 700;
+        }
+
+        .philosophy-box {
+            background: linear-gradient(135deg, var(--bg-surface) 0%, #111118 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .philosophy-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, rgba(0, 255, 204, 0.03) 0%, transparent 50%);
+        }
+
+        /* Skills/Expertise Presentation */
+        .skills-section {
+            background-color: #09090d;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-box {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            padding: 3rem 2rem;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .skill-box:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            background-color: var(--bg-surface-hover);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .skill-icon {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            filter: drop-shadow(0 4px 10px rgba(0, 255, 204, 0.2));
+        }
+
+        .skill-box h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .skill-box p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Portfolio Grid System & Cards */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 3rem;
+        }
+
+        .card {
+            background-color: var(--bg-surface);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .card-image-wrapper {
+            width: 100%;
+            height: 260px;
+            overflow: hidden;
+            background-color: #161622;
+            position: relative;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+            filter: grayscale(20%) brightness(90%);
+        }
+
+        .card:hover .card-image {
+            transform: scale(1.05);
+            filter: grayscale(0%) brightness(100%);
+        }
+
+        .card-content {
+            padding: 2rem;
+        }
+
+        .card-category {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--primary);
+            letter-spacing: 2px;
+            margin-bottom: 0.75rem;
+            font-weight: 800;
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        .card-description {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Contact Section Form Engine */
+        .contact-section {
+            background-color: #09090d;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 2fr 3fr;
+            gap: 6rem;
+        }
+
+        .contact-info h3 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .contact-info p {
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .info-details {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .info-label {
+            font-size: 0.75rem;
+            color: var(--text-dark);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.25rem;
+            font-weight: 700;
+        }
+
+        .info-value {
+            font-size: 1.2rem;
+            color: var(--text-main);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .info-value:hover {
+            color: var(--primary);
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.8rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group textarea {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            padding: 1.1rem;
+            color: var(--text-main);
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background-color: var(--bg-surface-hover);
+            box-shadow: 0 0 15px rgba(0, 255, 204, 0.05);
+        }
+
+        /* Footer Architecture */
+        footer {
+            text-align: center;
+            padding: 5rem 2rem;
+            background-color: #030305;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-dark);
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            margin-bottom: 1rem;
+        }
+
+        .footer-socials {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .footer-socials a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: var(--transition);
+        }
+
+        .footer-socials a:hover {
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* Responsive Breakpoints & Viewport Adaptation */
+        @media (max-width: 1200px) {
+            .hero h1 { font-size: 4rem; }
+            .contact-container { gap: 3rem; }
+        }
+
+        @media (max-width: 992px) {
+            .about-container, .contact-container {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+            }
+            .philosophy-box { height: 320px; }
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 1.2rem 6%; }
+            .hero { padding: 0 6%; }
+            .hero h1 { font-size: 3rem; }
+            section { padding: 6rem 6%; }
+            
+            .menu-toggle { display: flex; }
+            
+            nav {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--bg-main);
+                border-bottom: 1px solid var(--border-color);
+                padding: 2.5rem 0;
+                box-shadow: 0 20px 30px rgba(0,0,0,0.7);
+            }
+
+            nav.active {
+                display: flex;
+            }
+
+            nav a {
+                margin: 1.2rem 0;
+                font-size: 1rem;
+                margin-left: 0;
+            }
+
+            nav a::after { display: none; }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#home" class="logo">SAIM.DESIGN</a>
+        <div class="menu-toggle" id="mobile-menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <nav id="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Expertise</a>
+            <a href="#work">Showcase</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <p style="color: var(--primary); font-weight: 700; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 0.75rem; font-size: 0.85rem;">Creative Portfolio</p>
+        <h1>Hi, I am <br><span>Muhammad Saim</span></h1>
+        <p>A professional Graphic Designer specializing in high-end commercial visual concepts, sleek product renders, and modern brand identity layouts.</p>
+        <div class="btn-container">
+            <a href="#work" class="btn">View My Showcase</a>
+            <a href="#contact" class="btn btn-secondary">Let's Talk</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="about-container">
+            <div class="about-text">
+                <p style="color: var(--primary); font-weight: 700; text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; margin-bottom: 0.5rem;">My Story</p>
+                <h3>Bridging Creativity and Functional Engineering</h3>
+                <p>I build visual architectures that tell an immediate story. Every pixel, layout choice, and color gradient is strategically curated to boost brand authority and leave an impact.</p>
+                <p>Specializing primarily in hardware visualization and tech aesthetic design, I craft custom high-fidelity visuals that help brands look premium, modern, and distinctively forward-thinking.</p>
+                <div class="stat-grid">
+                    <div class="stat-item">
+                        <h4>50<span>+</span></h4>
+                        <p>Projects Done</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>100<span>%</span></h4>
+                        <p>Satisfaction</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>2026</h4>
+                        <p>Active Year</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="philosophy-box">
+                <div style="font-size: 2.5rem; margin-bottom: 1.5rem; filter: drop-shadow(0 5px 15px var(--primary-glow));">🎨</div>
+                <h4 style="font-size: 1.25rem; margin-bottom: 0.75rem; font-weight: 700; letter-spacing: -0.2px;">Visual Philosophy</h4>
+                <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.7;">"Simplicity is the ultimate sophistication. Great design is hiding the effort it takes to produce absolute minimalism."</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="skills-section" id="skills">
+        <h2 class="section-title">Technical Expertise</h2>
+        <p class="section-subtitle">A balanced suite of digital art creation tools and visual strategies deployed across various production formats.</p>
+        
+        <div class="skills-grid">
+            <div class="skill-box">
+                <div class="skill-icon">🔮</div>
+                <h3>Brand Identity</h3>
+                <p>Formulating rigorous design languages, comprehensive brand books, color systems, and modern corporate typography schemes.</p>
+            </div>
+            <div class="skill-box">
+                <div class="skill-icon">🖥️</div>
+                <h3>Hardware Renderings</h3>
+                <p>Sleek surface visualization, realistic material mappings, texture drafting, and lighting simulation configurations for tech gear.</p>
+            </div>
+            <div class="skill-box">
+                <div class="skill-icon">📱</div>
+                <h3>Interface Design</h3>
+                <p>High-fidelity system presentation templates, device mockups, interaction framing, and aesthetic asset delivery layouts.</p>
+            </div>
+            <div class="skill-box">
+                <div class="skill-icon">📐</div>
+                <h3>Industrial Decals</h3>
+                <p>Drafting geometric wrap vectors, precise production layouts, product marking, and customized surface typography structures.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="portfolio" id="work">
+        <h2 class="section-title">Featured Projects</h2>
+        <p class="section-subtitle">Explore a selected collection of high-end conceptual layouts and modern client assets engineered for excellence.</p>
+        
+        <div class="grid">
+            <div class="card">
+                <div class="card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80" alt="Acoustic Pro Wireless" class="card-image">
+                </div>
+                <div class="card-content">
+                    <div class="card-category">Product Design & Branding</div>
+                    <h3 class="card-title">Acoustic Pro Wireless</h3>
+                    <p class="card-description">Minimalist visual identity and premium matte-finish conceptual render for next-generation audio gear.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=600&q=80" alt="Apex Aero Bicycle" class="card-image">
+                </div>
+                <div class="card-content">
+                    <div class="card-category">Industrial Aesthetics</div>
+                    <h3 class="card-title">Apex Aero Bicycle</h3>
+                    <p class="card-description">Sleek frame decal layouts, colorway variations, and modern promotional assets for an eco-friendly urban ride.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=600&q=80" alt="iPhone Ecosystem Concept" class="card-image">
+                </div>
+                <div class="card-content">
+                    <div class="card-category">Mobile Interface</div>
+                    <h3 class="card-title">iPhone Ecosystem Concept</h3>
+                    <p class="card-description">High-fidelity interface screens and presentation mockups tailored for high-end Apple hardware integrations.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=600&q=80" alt="Zenith Laptop Touchpad" class="card-image">
+                </div>
+                <div class="card-content">
+                    <div class="card-category">Hardware Visualization</div>
+                    <h3 class="card-title">Zenith Laptop Touchpad</h3>
+                    <p class="card-description">Graphic overlay and user interaction textures designed for an ergonomic, futuristic laptop interface.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1547082299-de196ea013d6?auto=format&fit=crop&w=600&q=80" alt="Quantum Desktop Station" class="card-image">
+                </div>
+                <div class="card-content">
+                    <div class="card-category">3D Modeling & Layout</div>
+                    <h3 class="card-title">Quantum Desktop Station</h3>
+                    <p class="card-description">Full workstation graphic layout showcasing sleek hardware lines, tailored for modern creative environments.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80" alt="Aether Smart Chronograph" class="card-image">
+                </div>
+                <div class="card-content">
+                    <div class="card-category">Wearable UI & Assets</div>
+                    <h3 class="card-title">Aether Smart Chronograph</h3>
+                    <p class="card-description">Sleek watch-face digital layout graphics paired with clean, dark-mode packaging layout aesthetics.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+        <h2 class="section-title">Start A Project</h2>
+        <p class="section-subtitle">Have a vision for a premium consumer hardware design or digital brand identity? Let's bring it to reality.</p>
+        
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Let's collaborate.</h3>
+                <p>I accept bookings for selective design contracts, brand identity assignments, and commercial 3D UI art visual assets.</p>
+                
+                <div class="info-details">
+                    <div class="info-item">
+                        <div class="info-label">Current Location</div>
+                        <div class="info-value">Remote / Worldwide</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Direct Communication</div>
+                        <a href="mailto:saim@example.com" class="info-value" style="text-decoration: none;">saim@example.com</a>
+                    </div>
+                </div>
+            </div>
+
+            <form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you for reaching out, Saim will contact you soon!');">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="john@example.com" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="subject">Project Goal</label>
+                    <input type="text" id="subject" placeholder="Brand Identity Design, Product Render..." required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Project Brief</label>
+                    <textarea id="message" rows="5" placeholder="Describe the scope, timeline, and key requirements of the project..." required></textarea>
+                </div>
+                <button type="submit" class="btn" style="border: none; cursor: pointer; align-self: flex-start;">Send Project Request</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Muhammad Saim. All rights reserved. Professional Graphic Design Portfolio.</p>
+        <p style="font-size: 0.8rem; opacity: 0.4; max-width: 600px; margin: 0 auto 1.5rem auto;">Engineered with minimalist aesthetic principles, high-end responsive grids, and modern dark layout architectures.</p>
+        <div class="footer-socials">
+            <a href="#">Behance</a>
+            <a href="#">Dribbble</a>
+            <a href="#">LinkedIn</a>
+            <a href="#">Instagram</a>
+        </div>
+    </footer>
+
+    <script>
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = document.getElementById('nav-links');
+
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            
+            // Decorative conversion for the mobile toggle button icon lines
+            const spans = mobileMenu.querySelectorAll('span');
+            spans[0].style.transform = navLinks.classList.contains('active') ? 'rotate(45deg) translate(6px, 5px)' : 'none';
+            spans[1].style.opacity = navLinks.classList.contains('active') ? '0' : '1';
+            spans[2].style.transform = navLinks.classList.contains('active') ? 'rotate(-45deg) translate(5px, -5px)' : 'none';
+        });
+
+        document.querySelectorAll('#nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                const spans = mobileMenu.querySelectorAll('span');
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
+            });
+        });
+    </script>
+</body>
+</html>
